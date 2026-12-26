@@ -22,9 +22,3 @@ An interactive Christmas room. `index.html` is the page and `cats/` holds the ca
   so it does not work if you open the file by double-clicking it.
 - **Cats' concert and letter:** plays `songs/cats_singing.mp3` when that file is there.
 - **Snow globe key:** plays `songs/music_box.mp3` when that file is there.
-- Please do not upload commercial songs or other people's recordings to the repository.
-
-## Keep in mind
-
-- A GitHub Pages site and a public repository can be seen by anyone, including the letter.
-- Do not put the gift card link in `GIFTS`. Send it to her privately.
