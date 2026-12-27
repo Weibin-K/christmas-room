@@ -3,4 +3,4 @@ Put MP3s that you are allowed to share publicly in this folder, with exactly the
 cats_singing.mp3   the cats' concert (yellow button and the letter)
 music_box.mp3      the snow globe key
 
-The radio needs no files: it plays songs 1 to 3 from their official YouTube videos.
+The radio plays song1.mp3, song2.mp3 and song3.mp3 from this folder, when those files are here.

@@ -13,12 +13,12 @@ An interactive Christmas room. `index.html` is the page and `cats/` holds the ca
 
 - `LETTER`: the letter.
 - `GIFTS`: the two gift cards.
-- `YT`: the three songs on the radio, as YouTube video ids.
 - `CATS`: the cats' names and what they say.
 
 ## Music
 
-- **Radio:** plays the official YouTube videos in a small player. This needs a real web address,
-  so it does not work if you open the file by double-clicking it.
+- **Radio:** plays `songs/song1.mp3` to `songs/song3.mp3` when those files are there, or the MP3s you add on the page.
+  Like the other songs, this needs a real web address (for example GitHub Pages), so it does not work if you open
+  the file by double-clicking it.
 - **Cats' concert and letter:** plays `songs/cats_singing.mp3` when that file is there.
 - **Snow globe key:** plays `songs/music_box.mp3` when that file is there.
