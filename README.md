@@ -9,6 +9,12 @@ An interactive Christmas room. `index.html` is the page and `cats/` holds the ca
 3. Go to Settings, then Pages. Under "Branch" pick `main` and `/ (root)`, then Save.
 4. After a minute or so the page is at `https://YOUR-USERNAME.github.io/christmas-room/`.
 
+## Full screen on a phone or iPad
+
+- **iPhone or iPad (Safari):** open the page, tap the Share button, then **Add to Home Screen**. Open it from the new
+  icon and it runs full screen, without the browser bars.
+- **Android (Chrome):** tap the **Full screen** button in the corner, or use the menu and choose **Add to Home screen**.
+
 ## What to edit (all at the top of index.html)
 
 - `LETTER`: the letter.

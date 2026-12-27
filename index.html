@@ -23,6 +23,15 @@
       content="An illustrated interactive Christmas room. Tap the letter on the study table, wind up the snow globe, zoom into the snowy window for a one minute fireworks show, play with twelve pixel cats in Christmas hats, light the tree and fire, open two presents. Also: interactive Christmas card.">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <!-- Full screen: when added to the Home Screen on iPhone and iPad, this opens without the browser bars -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Christmas room">
+    <meta name="theme-color" content="#4a2618">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <script>
       /* ===== EDIT THE LETTER HERE ===== */
       const LETTER = {
@@ -1586,9 +1595,27 @@
       #key {
         display: none;
       }
+      /* Full screen button (Android and desktop browsers only; hidden when already full screen) */
+      #fsb {
+        position: fixed;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 1000;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(40, 20, 12, 0.7);
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      #fsb[hidden] {
+        display: none;
+      }
     </style>
   </head>
   <body>
+    <button id="fsb" type="button" hidden>Full screen</button>
     <!-- The room: one big picture. Anything with role="button" can be tapped. -->
     <div id="v">
       <svg
@@ -8211,6 +8238,40 @@
         say(byId("say").textContent);
         v.scrollLeft = v.scrollWidth * 0.572 - v.clientWidth / 2;
       }
+    </script>
+    <script>
+      /* Full screen button: only for browsers that allow it (Android Chrome, desktop).
+         iPhone and iPad use "Add to Home Screen" instead (see README.md). */
+      (function () {
+        var btn = document.getElementById("fsb");
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen;
+        var enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+        var openedAsApp = window.navigator.standalone === true ||
+          window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches;
+        if (!btn || !req || !enabled || openedAsApp) return;
+
+        function fullscreenElement() {
+          return document.fullscreenElement || document.webkitFullscreenElement;
+        }
+        function sync() {
+          var on = !!fullscreenElement();
+          btn.textContent = on ? "Exit full screen" : "Full screen";
+          btn.hidden = on;
+        }
+        btn.addEventListener("click", function () {
+          if (fullscreenElement()) {
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          } else {
+            var p = req.call(root);
+            if (p && p.catch) p.catch(function () {});
+          }
+        });
+        document.addEventListener("fullscreenchange", sync);
+        document.addEventListener("webkitfullscreenchange", sync);
+        btn.hidden = false;
+        sync();
+      })();
     </script>
   </body>
 </html>
