@@ -1599,7 +1599,7 @@
       #fsb {
         position: fixed;
         right: 12px;
-        bottom: calc(12px + env(safe-area-inset-bottom));
+        bottom: calc(74px + env(safe-area-inset-bottom)); /* sits above the Read the letter button */
         z-index: 1000;
         padding: 6px 12px;
         border: 0;
@@ -2050,6 +2050,7 @@
             <circle cx="864" cy="111" r="4" fill="#ff9c6b" />
           </g>
         </g>
+        <!-- The winding key, plugged into the right side of the music box. It is drawn upright (handle on top) and laid on its side. -->
         <g
           class="t"
           id="hkey"
@@ -2058,158 +2059,55 @@
           aria-label="Music box key. Tap it to wind up the music box"
         >
           <defs>
-            <linearGradient id="hkg" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#fff0c2" />
-              <stop offset=".45" stop-color="#e9b64a" />
-              <stop offset="1" stop-color="#9a6420" />
+            <linearGradient id="hkg" x1="0" y1="0" x2="1" y2=".6">
+              <stop stop-color="#e3c266" />
+              <stop offset=".3" stop-color="#fbe9a6" />
+              <stop offset=".5" stop-color="#d3ac4a" />
+              <stop offset="1" stop-color="#a87a25" />
+            </linearGradient>
+            <linearGradient id="hks" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#6f4a12" />
+              <stop offset=".18" stop-color="#c99a35" />
+              <stop offset=".34" stop-color="#fff4c4" />
+              <stop offset=".5" stop-color="#d9ae45" />
+              <stop offset=".76" stop-color="#b98727" />
+              <stop offset=".88" stop-color="#f3d97f" />
+              <stop offset="1" stop-color="#5f3d0c" />
             </linearGradient>
           </defs>
-          <g transform="translate(812 462)">
-            <circle r="34" fill="#000" fill-opacity="0" />
+          <rect x="704" y="372" width="66" height="74" fill="#000" fill-opacity="0" />
+          <g transform="translate(761 408) scale(.78)">
             <circle
               id="hpow"
-              r="36"
+              opacity="0"
+              cx="-17"
+              r="39"
               fill="none"
               stroke="#ffd36b"
               stroke-width="3"
               stroke-linecap="round"
               pathLength="100"
               stroke-dasharray="0 100"
-              transform="rotate(-90)"
+              transform="rotate(-90 -17 0)"
             />
             <g id="hk">
+              <!-- the flat handle: a dark back, a middle and a bright front, so it has an edge when it turns -->
+              <g class="hl"><path transform="rotate(90)" fill-rule="evenodd" fill="#6b4712" stroke="#4a2f0a" stroke-width="1.200" d="M0 11.100C6 11.100 9 7.500 14 4.500 18 2 23 .800 27 2.200 31.500 4 33.200 9 32.400 13 31.300 19 26 22.700 20 23 16 23.200 14.500 23 12.500 25.200 10 28 10 33 7.500 35.600Q6 36.600 5.300 36H-5.300Q-6 36.600-7.500 35.600C-10 33-10 28-12.500 25.200-14.500 23-16 23.200-20 23-26 22.700-31.300 19-32.400 13-33.200 9-31.500 4-27 2.200-23 .800-18 2-14 4.500-9 7.500-6 11.100 0 11.100zM-28.4 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0zM15.6 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0z" /></g>
+              <g class="hl"><path transform="rotate(90)" fill-rule="evenodd" fill="#94691f" d="M0 11.100C6 11.100 9 7.500 14 4.500 18 2 23 .800 27 2.200 31.500 4 33.200 9 32.400 13 31.300 19 26 22.700 20 23 16 23.200 14.500 23 12.500 25.200 10 28 10 33 7.500 35.600Q6 36.600 5.300 36H-5.300Q-6 36.600-7.500 35.600C-10 33-10 28-12.500 25.200-14.500 23-16 23.200-20 23-26 22.700-31.300 19-32.400 13-33.200 9-31.500 4-27 2.200-23 .800-18 2-14 4.500-9 7.500-6 11.100 0 11.100zM-28.4 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0zM15.6 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0z" /></g>
               <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="#4a2c0c"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="#4a2c0c" />
-                  <ellipse cx="31" rx="7" ry="11" fill="#4a2c0c" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="#4a2c0c"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
+                <g transform="rotate(90)">
+                  <path fill-rule="evenodd" fill="url(#hkg)" stroke="#7d5717" stroke-width=".900" d="M0 11.100C6 11.100 9 7.500 14 4.500 18 2 23 .800 27 2.200 31.500 4 33.200 9 32.400 13 31.300 19 26 22.700 20 23 16 23.200 14.500 23 12.500 25.200 10 28 10 33 7.500 35.600Q6 36.600 5.300 36H-5.300Q-6 36.600-7.500 35.600C-10 33-10 28-12.500 25.200-14.500 23-16 23.200-20 23-26 22.700-31.300 19-32.400 13-33.200 9-31.500 4-27 2.200-23 .800-18 2-14 4.500-9 7.500-6 11.100 0 11.100zM-28.4 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0zM15.6 11.800a6.400 6.400 0 1 0 12.800 0a6.400 6.400 0 1 0-12.800 0z" />
+                  <path d="M-14 6.300C-18 3.800-23 2.700-26.500 4M14 6.300C18 3.800 23 2.700 26.500 4" fill="none" stroke="#fff8d8" stroke-width="1.300" stroke-linecap="round" opacity=".85" />
+                  <path d="M0 20.200c-4.200-2.900-2.600-5.400 0-3.400 2.600-2 4.200.500 0 3.400z" fill="#a87a25" />
                 </g>
               </g>
-              <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="#6e4416"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="#6e4416" />
-                  <ellipse cx="31" rx="7" ry="11" fill="#6e4416" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="#6e4416"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                </g>
-              </g>
-              <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="#8f5e1e"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="#8f5e1e" />
-                  <ellipse cx="31" rx="7" ry="11" fill="#8f5e1e" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="#8f5e1e"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                </g>
-              </g>
-              <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="#b07a2c"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="#b07a2c" />
-                  <ellipse cx="31" rx="7" ry="11" fill="#b07a2c" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="#b07a2c"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                </g>
-              </g>
-              <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="#d19e45"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="#d19e45" />
-                  <ellipse cx="31" rx="7" ry="11" fill="#d19e45" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="#d19e45"
-                    stroke="#3a2208"
-                    stroke-width="2.5"
-                  />
-                </g>
-              </g>
-              <g class="hl">
-                <g transform="scale(.6)">
-                  <path
-                    d="M-7 0C-10-12-20-25-33-22-46-19-46 19-33 22-20 25-10 12-7 0zM7 0C10-12 20-25 33-22 46-19 46 19 33 22 20 25 10 12 7 0z"
-                    fill="url(#hkg)"
-                    stroke="#5a3a14"
-                    stroke-width="2.5"
-                  />
-                  <ellipse cx="-31" rx="7" ry="11" fill="url(#hkg)" />
-                  <ellipse cx="31" rx="7" ry="11" fill="url(#hkg)" />
-                  <rect
-                    x="-10"
-                    y="-9"
-                    width="20"
-                    height="18"
-                    rx="6"
-                    fill="url(#hkg)"
-                    stroke="#5a3a14"
-                    stroke-width="2.5"
-                  />
-                </g>
-              </g>
+            </g>
+            <!-- the round shaft: it does not change shape as it turns, only the groove on it moves -->
+            <g transform="rotate(90)">
+              <rect x="-5.300" y="22.700" width="10.600" height="46" rx="1.500" fill="url(#hks)" stroke="#5f3d0c" stroke-width=".700" />
+              <path d="M-5.300 37.500h10.600M-5.300 41h10.600" stroke="#7d5717" stroke-width=".900" />
+              <path id="hgroove" d="M0 43V68" stroke="#6f4a12" stroke-width="1" stroke-linecap="round" opacity="0" />
+              <rect x="-9" y="57" width="18" height="5" rx="2" fill="url(#hks)" stroke="#5f3d0c" stroke-width=".800" />
             </g>
           </g>
         </g>
@@ -2561,7 +2459,7 @@
           </g>
         </svg>
       </div>
-      <p id="gsay">Turn the golden key to wind the music box</p>
+      <p id="gsay">Go back and tap the golden key to wind the music box</p>
       <button type="button" id="glight">Lights off</button
       ><button type="button" id="gx">Back</button>
     </dialog>
@@ -7163,18 +7061,24 @@
           keyPower = Math.max(0, Math.min(1, keyAngle / MAX_TURN));
           byId("kpow").setAttribute("stroke-dasharray", `${keyPower * 100} 100`);
           {
-            const s = Math.sin((keyAngle * Math.PI) / 180),
-              c0 = Math.cos((keyAngle * Math.PI) / 180),
-              c = (c0 < 0 ? -1 : 1) * Math.max(Math.abs(c0), 0.25);
+            // The room key turns round its shaft: the flat handle looks thinner as it goes edge-on, then opens up again.
+            const turn = (keyAngle * Math.PI) / 180,
+              s = Math.sin(turn),
+              c = Math.max(Math.abs(Math.cos(turn)), 0.07);
             document.querySelectorAll("#hk .hl").forEach((g, i) => {
-              const z = -4 + i * 1.6;
+              const z = (i - 2) * 1.1 * (Math.cos(turn) < 0 ? -1 : 1);
               g.setAttribute(
                 "transform",
-                `translate(${(z * 0.5).toFixed(2)} ${(-z * s).toFixed(2)}) scale(1 ${c.toFixed(3)})`,
+                `translate(0 ${(-z * s - (i - 2) * 0.35).toFixed(2)}) scale(1 ${c.toFixed(3)})`,
               );
             });
+            const groove = byId("hgroove"),
+              side = Math.cos(turn + 0.9);
+            groove.setAttribute("transform", `translate(${(4.6 * Math.sin(turn + 0.9)).toFixed(2)} 0)`);
+            groove.setAttribute("opacity", side > 0 ? (0.75 * side).toFixed(2) : 0);
           }
           byId("hpow").setAttribute("stroke-dasharray", `${keyPower * 100} 100`);
+          byId("hpow").setAttribute("opacity", keyPower > 0.005 ? 1 : 0);
         };
         const pointerAngle = (e) => {
           const b = keyEl.getBoundingClientRect();
@@ -7224,7 +7128,7 @@
             if (k < 1) keyFrame = requestAnimationFrame(back);
             else {
               keyEl.classList.remove("on");
-              byId("gsay").textContent = "Turn the golden key to wind the music box";
+              byId("gsay").textContent = "Go back and tap the golden key to wind the music box";
             }
           };
           keyFrame = requestAnimationFrame(back);
