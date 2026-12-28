@@ -2225,11 +2225,11 @@
     <!-- Top bar: the hint, the cats' concert button and the button for the letter. -->
     <div id="bar">
       <div id="say" aria-live="polite">
-        Tap everything! There are 25 surprises. Swipe to look around.
+        Tap everything! There are 24 surprises. Swipe to look around.
       </div>
       <script>
         if (innerWidth >= innerHeight * 1.43)
-          document.getElementById("say").textContent = "Tap everything! There are 25 surprises.";
+          document.getElementById("say").textContent = "Tap everything! There are 24 surprises.";
       </script>
       <button type="button" id="sing" aria-label="Make the cats sing">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2249,7 +2249,7 @@
     </div>
     <div id="found" role="group" aria-label="Surprises found">
       <svg viewBox="0 0 24 24"><path d="M12 21C-6 9 5-2 12 6c7-8 18 3 0 15z" /></svg
-      ><span id="fn">0/25</span>
+      ><span id="fn">0/24</span>
     </div>
     <!-- Pop-up: the letter. It opens from the envelope on the desk. -->
     <dialog id="ld" tabindex="-1" aria-label="Letter">
@@ -2856,7 +2856,7 @@
         };
         const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
         const foundIds = new Set(),
-          TOTAL = 25;
+          TOTAL = 24; // 10 objects + 12 cats + the ornament group + the sock group
         const markFound = (id) => {
           if (foundIds.has(id)) return;
           foundIds.add(id);
