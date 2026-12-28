@@ -2,6 +2,7 @@
 
 An interactive Christmas room. `index.html` is the page and `cats/` holds the cat pictures: no build step and nothing to install.
 
+<<<<<<< HEAD
 ## Put it on GitHub Pages
 
 1. Create a new repository on GitHub, for example `christmas-room`.
@@ -28,3 +29,5 @@ An interactive Christmas room. `index.html` is the page and `cats/` holds the ca
   the file by double-clicking it.
 - **Cats' concert and letter:** plays `songs/cats_singing.mp3` when that file is there.
 - **Snow globe key:** plays `songs/music_box.mp3` when that file is there.
+=======
+>>>>>>> 55597569bd12255fb57bd795dc9234f3838657f3
