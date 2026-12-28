@@ -93,8 +93,7 @@
         border-radius: 12px;
         padding: 11px 18px;
       }
-      button:focus-visible,
-      .t:focus-visible {
+      button:focus-visible {
         outline: 3px solid #ffd36b;
         outline-offset: 2px;
       }
@@ -1926,7 +1925,7 @@
         <path d="M536 462h146v74H536z" fill="#8a4c2b" />
         <circle cx="609" cy="499" r="6" fill="#e9b64a" />
         <path d="M334 446h412v19H334z" fill="url(#wood)" />
-        <g class="t" id="lamp" tabindex="0" role="button" aria-label="Desk lamp">
+        <g id="lamp" pointer-events="none">
           <circle id="glow" cx="386" cy="400" r="110" fill="url(#warm)" />
           <path d="M362 446h48l-8-10h-32zM383 380h6v58h-6z" fill="#d7a53f" />
           <path d="M366 344h40l18 42h-76z" fill="#ffe3a0" />
@@ -3646,15 +3645,6 @@
                 "Pink lights. The star approves.",
               ][hue % 5],
             );
-          },
-          lamp() {
-            const off = byId("dark").getAttribute("opacity") === "0";
-            byId("dark").setAttribute("opacity", off ? 0.5 : 0);
-            byId("dark").style.opacity = off ? 0.5 : 0;
-            byId("lit").style.display = off ? "" : "none";
-            byId("glow").style.opacity = off ? 0 : 1;
-            note(72, 0, 0.08);
-            say(off ? "Lights off. Extra cosy." : "Lights on.");
           },
           mug() {
             boing(byId("mug"));
